@@ -1,0 +1,118 @@
+/* Package Card Animations */
+.package-card {
+  display: block;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+
+.package-card:hover {
+  transform: translateY(-8px);
+}
+
+.package-card-image-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.package-card-image {
+  transition: transform 0.5s ease;
+  filter: brightness(0.95);
+}
+
+.package-card:hover .package-card-image {
+  transform: scale(1.1);
+  filter: brightness(1);
+}
+
+/* Offer Badge - Small Bar Below Image */
+.offer-badge-bar {
+  width: 100%;
+  background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+  color: white;
+  padding: 6px 12px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.75rem;
+  margin-top: 8px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Remove old badge styles */
+.offer-badge {
+  display: none;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.6);
+  }
+}
+
+/* Destination Text */
+.destination-text {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Price Styling */
+.original-price {
+  text-decoration: line-through;
+  font-weight: 600;
+}
+
+.discount-price {
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: #10b981;
+}
+
+/* Rating Container */
+.rating-container {
+  display: flex;
+  align-items: center;
+}
+
+/* Price Container */
+.price-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* Card Entrance Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.package-card {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .package-card-image {
+    height: 180px;
+  }
+  
+  .offer-badge {
+    font-size: 0.75rem;
+    padding: 6px 12px;
+  }
+}
